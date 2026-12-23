@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TENDER EPC + BlueScorpion AI — Pitch Deck</title>
+<style>
+html,body{margin:0;height:100%;background:#0a0806;overflow:hidden;font-family:system-ui,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#0a0806}
+iframe.on{display:block}
+.hop{position:fixed;z-index:10;bottom:3.1rem;padding:.55rem 1.1rem;border-radius:22px;border:1px solid rgba(255,170,90,.5);
+ background:rgba(20,14,10,.85);color:#ffcf8a;font:600 .8rem system-ui;cursor:pointer;display:none;backdrop-filter:blur(6px)}
+.hop:hover{background:rgba(255,154,60,.25)}
+#toBlue{right:50%;transform:translateX(50%)}
+#toTender{left:50%;transform:translateX(-50%)}
+</style></head><body>
+<iframe id="tender" name="tender" src="tender/index.html" class="on"></iframe>
+<iframe id="blue" name="blue" src="blue/index.html"></iframe>
+<script>
+var T=document.getElementById('tender'),B=document.getElementById('blue');
+var st={tender:{i:0,n:1},blue:{i:0,n:1}};
+function show(name){
+  T.classList.toggle('on',name==='tender');B.classList.toggle('on',name==='blue');
+  var f=name==='tender'?T:B;f.contentWindow.focus();refresh();
+}
+function cur(){return B.classList.contains('on')?'blue':'tender';}
+function refresh(){}
+addEventListener('message',function(e){
+  var d=e.data||{};
+  if(d.type==='slide'){st[d.deck]={i:d.i,n:d.n};refresh();}
+  if(d.type==='goto'){show('blue');var bd=B.contentDocument.querySelectorAll('.dots button');if(bd[d.n])bd[d.n].click();}
+  if(d.type==='edge'&&d.deck==='tender'&&d.dir===1)show('blue');
+  if(d.type==='edge'&&d.deck==='blue'&&d.dir===-1)show('tender');
+});
+T.addEventListener('load',function(){T.contentWindow.focus();});
+</script></body></html>

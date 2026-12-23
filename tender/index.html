@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TENDER EPC — Tender Intelligence Engine</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a1f1c'/%3E%3Cpath d='M14 40 L26 20 L38 34 L50 16' stroke='%2300c389' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='16' r='4' fill='%23d4af6a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ SPLASH / LOGO-REVEAL SCREEN ============ -->
+<div id="splash">
+  <div class="splash-inner">
+    <svg class="splash-mark" viewBox="0 0 120 120" width="88" height="88" aria-hidden="true">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
+      <path id="splashPath" d="M26 76 L48 36 L70 64 L94 24" fill="none" stroke="#00c389" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="94" cy="24" r="6" fill="#d4af6a"/>
+    </svg>
+    <div class="splash-word">TENDER&nbsp;EPC</div>
+    <div class="splash-sub">Tender Intelligence Engine</div>
+  </div>
+  <button id="enterBtn" class="enter-btn" aria-label="Enter presentation">Enter Deck</button>
+</div>
+
+
+<!-- cursor-follow glow dot: supplementary visual only, never hides the native OS pointer -->
+<div id="customCursor" aria-hidden="true"></div>
+
+<!-- ============ DECK ============ -->
+<div id="deck">
+
+  <!-- single shared ambient layer (particle network) + vignette, reused/retinted per slide via JS -->
+  <canvas id="bgCanvas"></canvas>
+  <div id="vignette" class="vignette" aria-hidden="true"></div>
+
+  <!-- ========== SLIDE 0 : COVER ========== -->
+  <section class="slide" id="slide-0" data-tint="neutral">
+    <div class="slide-inner cover-inner">
+      <canvas id="coreCanvas" class="three-canvas"></canvas>
+      <div class="cover-copy">
+        <p class="eyebrow" data-anim="fade-up">PROTOTYPE 1 · EPC &amp; INFRASTRUCTURE TENDER INTELLIGENCE</p>
+        <h1 class="cover-title" data-scramble="TENDER EPC">TENDER EPC</h1>
+        <p class="cover-tagline" data-anim="words">Every tender, found automatically. Every synopsis, written instantly. Every deadline, guarded forever.</p>
+        <div class="cover-cta-row" data-anim="fade-up">
+          <span class="chip chip-emerald">Daily auto-feed</span>
+          <span class="chip chip-gold">AI synopsis in minutes</span>
+          <span class="chip chip-emerald">Zero missed deadlines</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SLIDE 1 : PROBLEM ========== -->
+  <section class="slide" id="slide-1" data-tint="amber">
+    <div class="slide-inner">
+      <p class="eyebrow" data-anim="fade-up">THE PROBLEM</p>
+      <h2 class="h2" data-anim="words">Tenders are won or lost before anyone finishes reading the PDF.</h2>
+      <div class="problem-grid">
+        <div class="glass-card tilt-card" data-anim="fade-up">
+          <div class="icon-draw" data-icon="search"></div>
+          <h3>Manual hunting</h3>
+          <p>Teams check a dozen portals by hand, daily, hoping nothing relevant slips past.</p>
+        </div>
+        <div class="glass-card tilt-card" data-anim="fade-up">
+          <div class="icon-draw" data-icon="doc"></div>
+          <h3>800-page documents</h3>
+          <p>Every NIT buries EMD, dates and eligibility inside hundreds of pages of boilerplate.</p>
+        </div>
+        <div class="glass-card tilt-card" data-anim="fade-up">
+          <div class="icon-draw" data-icon="clock"></div>
+          <h3>Silent deadlines</h3>
+          <p>EMD and bank-guarantee dates get missed in spreadsheets nobody re-opens in time.</p>
+        </div>
+        <div class="glass-card tilt-card" data-anim="fade-up">
+          <div class="icon-draw" data-icon="site"></div>
+          <h3>Unknown site risk</h3>
+          <p>Weather, terrain, disaster history and labour-affecting local events are never checked before bidding.</p>
+        </div>
+      </div>
+      <div class="before-after" data-anim="fade-up">
+        <span class="ba-label ba-before">OLD WAY — manual Excel</span>
+        <button id="baToggle" class="ba-toggle" aria-pressed="false">
+          <span class="ba-knob"></span>
+        </button>
+        <span class="ba-label ba-after">TENDER EPC WAY</span>
+      </div>
+      <div class="ba-panel">
+        <div class="ba-view ba-view-before active">
+          <p>Analysts spend 2–3 days per tender manually scanning PDFs, retyping fields into Excel, and searching the web for site conditions — with no verification trail.</p>
+        </div>
+        <div class="ba-view ba-view-after">
+          <p>The feed finds it, one click approves it, AI reads the entire document and writes the synopsis plus a full site-risk briefing — automatically, in minutes, with page-number proof on every field.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SLIDE 2 : CENTERPIECE — THE 4-STAGE CLIENT FLOW ========== -->
+  <section class="slide" id="slide-2" data-tint="emerald">
+    <div class="slide-inner centerpiece-inner">
+      <p class="eyebrow" data-anim="fade-up">HOW TENDER EPC WORKS — FOR YOU</p>
+      <h2 class="h2" data-anim="words">One approval. Two documents. Zero manual work.</h2>
+
+      <div class="view-toggle" data-anim="fade-up">
+        <button class="vt-btn active" data-view="flat">Flow View</button>
+        <button class="vt-btn" data-view="iso">3D Isometric View</button>
+      </div>
+
+      <div class="pipeline-stage-wrap">
+        <!-- 2D flow (SVG + HTML nodes) -->
+        <div id="flowFlat" class="flow-view active">
+          <svg id="mainPipelineSvg" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Daily feed flows into review and approval, which branches into Synopsis and Location Intelligence outputs, merging into Money Flow pipeline tracking.">
+            <defs>
+              <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L0,6 L8,3 z" fill="currentColor"/>
+              </marker>
+              <linearGradient id="packetGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#00c389" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#00c389" stop-opacity="1"/>
+              </linearGradient>
+              <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- base paths (under-glow) -->
+            <path id="pathFeedReview" class="pipe-path" d="M110,230 L370,230" />
+            <path id="pathReviewSplit" class="pipe-path" d="M470,230 L560,230" />
+            <path id="pathSplitTop" class="pipe-path branch-path" d="M560,230 C 610,230 630,-72 700,-72 L 860,-72" />
+            <path id="pathSplitBot" class="pipe-path branch-path" d="M560,230 C 610,230 630,340 700,340 L 860,340" />
+            <path id="pathMergeTop" class="pipe-path merge-path" d="M960,-22 C1020,-22 1030,230 1080,230" />
+            <path id="pathMergeBot" class="pipe-path merge-path" d="M960,340 C1020,340 1030,230 1080,230" />
+
+            <!-- traveling packets (animated via GSAP along path) -->
+            <circle class="packet packet-main" r="5" cx="110" cy="230"/>
+            <circle class="packet packet-top" r="4" cx="560" cy="230"/>
+            <circle class="packet packet-bot" r="4" cx="560" cy="230"/>
+            <circle class="packet packet-merge" r="5" cx="960" cy="230"/>
+          </svg>
+
+          <!-- Node 1: Daily Feed -->
+          <div class="pnode" id="node-feed" style="left:3%; top:44%;" data-detail="feed">
+            <div class="pnode-ring"></div>
+            <div class="pnode-core">
+              <div class="pnode-icon">📡</div>
+            </div>
+            <div class="pnode-label" data-type="DAILY TENDER FEED">DAILY TENDER FEED</div>
+            <div class="pnode-sub">Govt + Private · auto-refresh</div>
+            <div class="live-counter"><span id="tendersScanned">0</span> scanned today</div>
+          </div>
+
+          <!-- Node 2: Review & Approve -->
+          <div class="pnode" id="node-review" style="left:30%; top:44%;" data-detail="review">
+            <div class="pnode-ring"></div>
+            <div class="pnode-core">
+              <div class="pnode-icon">✅</div>
+            </div>
+            <div class="pnode-label" data-type="REVIEW &amp; APPROVE">REVIEW &amp; APPROVE</div>
+            <div class="pnode-sub">One click: Approve / Reject</div>
+          </div>
+
+          <!-- Node 3a: Synopsis (top branch) -->
+          <div class="pnode pnode-branch" id="node-synopsis" style="left:68%; top:9%;" data-detail="synopsis">
+            <div class="pnode-progress"><svg viewBox="0 0 48 48"><circle class="pr-bg" cx="24" cy="24" r="20"/><circle class="pr-fill" cx="24" cy="24" r="20"/></svg></div>
+            <div class="pnode-core core-gold">
+              <div class="pnode-icon">📄</div>
+            </div>
+            <div class="pnode-label" data-type="SYNOPSIS + EXCEL">SYNOPSIS + EXCEL</div>
+            <div class="pnode-sub">70+ fields · page-cited</div>
+          </div>
+
+          <!-- Node 3b: Location Intelligence (bottom branch) -->
+          <div class="pnode pnode-branch" id="node-location" style="left:68%; top:68%;" data-detail="location">
+            <div class="pnode-progress"><svg viewBox="0 0 48 48"><circle class="pr-bg" cx="24" cy="24" r="20"/><circle class="pr-fill" cx="24" cy="24" r="20"/></svg></div>
+            <div class="pnode-core core-gold">
+              <div class="pnode-icon">🗺️</div>
+            </div>
+            <div class="pnode-label" data-type="LOCATION-INTEL PPT">LOCATION-INTEL PPT</div>
+            <div class="pnode-sub">Weather · hazard · labour risk</div>
+          </div>
+
+          <!-- Node 4: Money Flow -->
+          <div class="pnode" id="node-money" style="left:90%; top:44%;" data-detail="money">
+            <div class="pnode-ring"></div>
+            <div class="pnode-core core-emerald-deep">
+              <div class="pnode-icon">💰</div>
+            </div>
+            <div class="pnode-label" data-type="MONEY FLOW / TRACKING">MONEY FLOW / TRACKING</div>
+            <div class="pnode-sub">EMD · BG · 30/15/7-day alerts</div>
+          </div>
+        </div>
+
+        <!-- 3D isometric (Three.js) -->
+        <div id="flowIso" class="flow-view">
+          <canvas id="isoCanvas" class="three-canvas"></canvas>
+          <p class="iso-caption">Drag to orbit · the same four-stage flow, rendered with real depth</p>
+        </div>
+      </div>
+
+      <!-- node detail popup -->
+      <div id="nodeDetailPopup" class="node-popup" role="dialog" aria-hidden="true">
+        <button class="np-close" aria-label="Close detail">×</button>
+        <h4 class="np-title"></h4>
+        <p class="np-body"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SLIDE 3 : SYNOPSIS DETAIL ========== -->
+  <section class="slide" id="slide-3" data-tint="gold">
+    <div class="slide-inner split-inner">
+      <div class="split-left">
+        <p class="eyebrow" data-anim="fade-up">OUTPUT 1 — THE MOMENT YOU APPROVE</p>
+        <h2 class="h2" data-anim="words">A 900-page tender becomes one verified page.</h2>
+        <p class="lead" data-anim="fade-up">AI reads the full NIT — however many hundred or thousand pages — and distills it into your company's standard Synopsis format, plus an editable Excel. Every one of 70+ fields carries a page-number citation back to the source PDF.</p>
+        <ul class="field-list" data-anim="fade-up">
+          <li>NIT number, EMD &amp; bank-guarantee amount</li>
+          <li>Key dates — bid submission, opening, validity</li>
+          <li>Payment terms &amp; eligibility criteria</li>
+          <li>Technical scope &amp; risk / penalty clauses</li>
+        </ul>
+        <div class="confidence-row" data-anim="fade-up">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 120" class="donut"><circle class="donut-bg" cx="60" cy="60" r="50"/><circle class="donut-fill" cx="60" cy="60" r="50"/></svg>
+            <div class="donut-num"><span class="count-up" data-target="95">0</span>%</div>
+          </div>
+          <div class="confidence-copy">
+            <p><strong>Double AI cross-check</strong> verifies every extracted value against the source a second time.</p>
+            <div class="rag-row"><span class="rag green"></span>High confidence <span class="rag yellow"></span>Review suggested <span class="rag red"></span>Needs human check</div>
+          </div>
+        </div>
+      </div>
+      <div class="split-right">
+        <div class="mock-doc glass-card" data-anim="fade-up">
+          <div class="mock-doc-head">SYNOPSIS — NIT/2026/EPC/0417 <span class="mock-page">cited p.212</span></div>
+          <div class="mock-row"><span>EMD Amount</span><strong>₹ 42,50,000</strong><span class="rag green"></span></div>
+          <div class="mock-row"><span>Bid Submission</span><strong>14 Dec 2026</strong><span class="rag green"></span></div>
+          <div class="mock-row"><span>Bid Validity</span><strong>180 days</strong><span class="rag yellow"></span></div>
+          <div class="mock-row"><span>Eligibility Turnover</span><strong>₹ 150 Cr (3yr avg)</strong><span class="rag green"></span></div>
+          <div class="mock-row"><span>Liquidated Damages</span><strong>0.5% / week, cap 10%</strong><span class="rag red"></span></div>
+          <div class="mock-bar"><div class="mock-bar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SLIDE 4 : LOCATION INTELLIGENCE DETAIL ========== -->
+  <section class="slide" id="slide-4" data-tint="emerald">
+    <div class="slide-inner split-inner reverse">
+      <div class="split-left">
+        <div class="map-mock glass-card" data-anim="fade-up">
+          <div class="map-mock-head">SITE BRIEFING — Dist. Raigad, Maharashtra</div>
+          <div class="map-mock-grid">
+            <div class="mm-tile"><span>⛅</span>Monsoon risk window: Jun–Sep</div>
+            <div class="mm-tile"><span>🗳️</span>State election: Mar 2027</div>
+            <div class="mm-tile"><span>🌍</span>Seismic zone III</div>
+            <div class="mm-tile"><span>🎉</span>Ganesh Chaturthi labour dip</div>
+            <div class="mm-tile"><span>🏔️</span>Lateritic soil — drainage note</div>
+            <div class="mm-tile"><span>🌊</span>Coastal flood history: 2019</div>
+          </div>
+        </div>
+      </div>
+      <div class="split-right">
+        <p class="eyebrow" data-anim="fade-up">OUTPUT 2 — GENERATED IN PARALLEL</p>
+        <h2 class="h2" data-anim="words">A site-risk presentation, with zero manual research.</h2>
+        <p class="lead" data-anim="fade-up">The same approval that triggers the Synopsis also triggers a second document automatically: a polished, presentable PPT about the project's physical location, assembled entirely from live data.</p>
+        <div class="loc-feature-grid">
+          <div class="glass-card tilt-card" data-anim="fade-up"><div class="icon-draw" data-icon="weather"></div><h3>Weather &amp; seasons</h3><p>Climate forecasts and seasonal patterns for that exact site.</p></div>
+          <div class="glass-card tilt-card" data-anim="fade-up"><div class="icon-draw" data-icon="vote"></div><h3>Elections &amp; events</h3><p>Local polls and events that can affect labour, logistics, security.</p></div>
+          <div class="glass-card tilt-card" data-anim="fade-up"><div class="icon-draw" data-icon="hazard"></div><h3>Hazard history</h3><p>Earthquake, flood and cyclone risk zones, with past events.</p></div>
+          <div class="glass-card tilt-card" data-anim="fade-up"><div class="icon-draw" data-icon="soil"></div><h3>Soil &amp; terrain</h3><p>Ground conditions and festival calendar, with supporting photos.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SLIDE 5 : MONEY FLOW / PIPELINE TRACKING ========== -->
+  <section class="slide" id="slide-5" data-tint="gold">
+    <div class="slide-inner">
+      <p class="eyebrow" data-anim="fade-up">OUTPUT 3 — NOTHING IS EVER MISSED</p>
+      <h2 class="h2" data-anim="words">Every approved tender becomes a tracked financial commitment.</h2>
+      <div class="control-room" data-anim="fade-up">
+        <div class="cr-stat glass-card"><span class="cr-num count-up" data-target="38">0</span><span class="cr-label">Live tenders in pipeline</span></div>
+        <div class="cr-stat glass-card"><span class="cr-num">₹<span class="count-up" data-target="14.2" data-decimals="1">0</span> Cr</span><span class="cr-label">EMD locked across portfolio</span></div>
+        <div class="cr-stat glass-card"><span class="cr-num count-up" data-target="7">0</span><span class="cr-label">Bank guarantees active</span></div>
+        <div class="cr-stat glass-card alert-stat"><span class="cr-num count-up" data-target="3">0</span><span class="cr-label">Deadlines inside 7 days</span></div>
+      </div>
+      <div class="deadline-track glass-card" data-anim="fade-up">
+        <div class="dt-row"><span class="dt-badge badge-30">30d</span><span>NHAI/2026/118 — Technical bid submission</span><span class="dt-amt">EMD ₹18L</span></div>
+        <div class="dt-row"><span class="dt-badge badge-15">15d</span><span>RVNL/2026/054 — BG extension due</span><span class="dt-amt">BG ₹62L</span></div>
+        <div class="dt-row urgent"><span class="dt-badge badge-7">7d</span><span>GAIL/2026/209 — Bid validity expiry</span><span class="dt-amt">EMD ₹9L</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SLIDE 6 : UNDER THE HOOD (secondary engineering pipeline) ========== -->
+  <section class="slide" id="slide-6" data-tint="neutral">
+    <div class="slide-inner">
+      <p class="eyebrow" data-anim="fade-up">UNDER THE HOOD</p>
+      <h2 class="h2" data-anim="words">Here's the engineering that makes the one-click moment possible.</h2>
+      <svg id="hoodPipelineSvg" viewBox="0 0 1200 220" class="hood-svg" role="img" aria-label="Internal pipeline: Upload, Parse, Tag, Extract, Review, Synopsis Out">
+        <path id="hoodPath" class="pipe-path" d="M60,110 L1140,110"/>
+        <circle class="packet packet-hood" r="4" cx="60" cy="110"/>
+      </svg>
+      <div class="hood-nodes">
+        <div class="hnode" data-hood="upload"><div class="hnode-dot"></div><span>Upload</span></div>
+        <div class="hnode" data-hood="parse"><div class="hnode-dot"></div><span>Parse</span></div>
+        <div class="hnode" data-hood="tag"><div class="hnode-dot"></div><span>Tag</span></div>
+        <div class="hnode" data-hood="extract"><div class="hnode-dot"></div><span>Extract</span></div>
+        <div class="hnode" data-hood="review"><div class="hnode-dot"></div><span>Review</span></div>
+        <div class="hnode" data-hood="out"><div class="hnode-dot"></div><span>Synopsis Out</span></div>
+      </div>
+      <p class="hood-footnote" data-anim="fade-up">Dual-pass OCR + LLM extraction, field-level confidence scoring, and a human-verification queue — all of it finishes before the approver has moved on to the next tender.</p>
+    </div>
+  </section>
+
+  <!-- ========== SLIDE 7 : ALL-INDIA COVERAGE MAP ========== -->
+  <section class="slide" id="slide-7" data-tint="emerald">
+    <div class="slide-inner">
+      <p class="eyebrow" data-anim="fade-up">COVERAGE</p>
+      <h2 class="h2" data-anim="words">One feed. Every state. Government and private, together.</h2>
+      <div class="india-map-wrap glass-card" data-anim="fade-up">
+        <svg id="indiaMap" viewBox="0 0 400 440" role="img" aria-label="Map of India with tender pins lighting up across states"></svg>
+        <div class="map-legend"><span class="rag green"></span>Govt portals &nbsp; <span class="rag gold-dot"></span>Private / EPC sources</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SLIDE 8 : BY THE NUMBERS ========== -->
+  <section class="slide" id="slide-8" data-tint="gold">
+    <div class="slide-inner">
+      <p class="eyebrow" data-anim="fade-up">BY THE NUMBERS</p>
+      <h2 class="h2" data-anim="words">What the engine replaces.</h2>
+      <div class="numbers-grid" data-anim="fade-up">
+        <div class="glass-card tilt-card num-card"><span class="big-num count-up" data-target="3000">0</span><span class="num-unit">+</span><p>pages read per tender, automatically</p></div>
+        <div class="glass-card tilt-card num-card"><span class="big-num count-up" data-target="70">0</span><span class="num-unit">+</span><p>data fields extracted, every time</p></div>
+        <div class="glass-card tilt-card num-card"><span class="big-num count-up" data-target="95">0</span><span class="num-unit">%</span><p>field-level confidence, cross-checked</p></div>
+        <div class="glass-card tilt-card num-card"><span class="big-num count-up" data-target="24">0</span><span class="num-unit">/7</span><p>feed refresh — nothing waits for Monday</p></div>
+      </div>
+      <div class="bar-chart-wrap glass-card" data-anim="fade-up">
+        <p class="bar-chart-title">Time to synopsis: manual vs. TENDER EPC (hours)</p>
+        <div class="bar-row"><span>Manual</span><div class="bar-track"><div class="bar-fill bar-manual" data-value="18"></div></div><span class="bar-val">18h</span></div>
+        <div class="bar-row"><span>TENDER EPC</span><div class="bar-track"><div class="bar-fill bar-auto" data-value="0.3"></div></div><span class="bar-val">~20m</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SLIDE 9 : ROADMAP ========== -->
+  <section class="slide" id="slide-9" data-tint="neutral">
+    <div class="slide-inner">
+      <p class="eyebrow" data-anim="fade-up">ROADMAP</p>
+      <h2 class="h2" data-anim="words">From one feed to the whole tender lifecycle.</h2>
+      <div class="roadmap-track" data-anim="fade-up">
+        <div class="rm-line"></div>
+        <div class="rm-stage"><div class="rm-dot"></div><h4>Phase 1</h4><p>Daily feed + AI synopsis for government tenders</p></div>
+        <div class="rm-stage"><div class="rm-dot"></div><h4>Phase 2</h4><p>Private/EPC sources + Location-Intelligence PPT</p></div>
+        <div class="rm-stage"><div class="rm-dot"></div><h4>Phase 3</h4><p>Money-flow control room, EMD &amp; BG automation</p></div>
+        <div class="rm-stage"><div class="rm-dot"></div><h4>Phase 4</h4><p>Bid-drafting co-pilot &amp; post-award tracking</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SLIDE 10 : CLOSING ========== -->
+  <section class="slide" id="slide-10" data-tint="emerald">
+    <div class="slide-inner closing-inner">
+      <canvas id="confettiCanvas"></canvas>
+      <p class="eyebrow" data-anim="fade-up">TENDER EPC</p>
+      <h2 class="h1-close" data-anim="words">Stop searching for tenders. Start winning them.</h2>
+      <p class="lead" data-anim="fade-up">One feed. One click. Two documents. Zero missed deadlines.</p>
+      <div class="chip-row" data-anim="fade-up">
+        <span class="chip chip-emerald">Daily auto-feed</span>
+        <span class="chip chip-gold">Synopsis + Location PPT</span>
+        <span class="chip chip-emerald">Money-flow tracking</span>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /deck -->
+
+<!-- ============ NAVIGATION CHROME ============ -->
+<nav id="navChrome" aria-label="Slide navigation">
+  <button id="prevBtn" class="nav-arrow" aria-label="Previous slide">&#8592;</button>
+  <div id="dots" class="dots" role="tablist"></div>
+  <button id="nextBtn" class="nav-arrow" aria-label="Next slide">&#8594;</button>
+  <button id="overviewBtn" class="chrome-btn" aria-label="Slide overview">▦</button>
+  <button id="fullscreenBtn" class="chrome-btn" aria-label="Toggle fullscreen">⛶</button>
+</nav>
+<div id="footerBar">
+  <span id="slideCounter">01 / 11</span>
+  <span class="footer-word">TENDER EPC</span>
+  <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+</div>
+
+<!-- ============ OVERVIEW / THUMBNAIL GRID ============ -->
+<div id="overview" class="overview" aria-hidden="true">
+  <div id="overviewGrid" class="overview-grid"></div>
+</div>
+
+<!-- Libraries: GSAP for all timeline/scroll-free choreography (chosen over ScrollTrigger —
+     see script.js header comment for rationale), Three.js for real 3D (cover core + isometric pipeline). -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  function idx(){for(var i=0;i<slides.length;i++)if(slides[i].classList.contains('active'))return i;return 0;}
+  function report(){parent.postMessage({type:'slide',deck:window.name,i:idx(),n:slides.length},'*');}
+  slides.forEach(function(s){new MutationObserver(report).observe(s,{attributes:true,attributeFilter:['class']});});
+  window.addEventListener('keydown',function(e){
+    var i=idx();
+    if((e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')&&i===slides.length-1)parent.postMessage({type:'edge',deck:window.name,dir:1},'*');
+    if((e.key==='ArrowLeft'||e.key==='PageUp')&&i===0)parent.postMessage({type:'edge',deck:window.name,dir:-1},'*');
+  },true);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('#nextBtn,#prevBtn'); if(!b)return;
+    var i=idx();
+    if(b.id==='nextBtn'&&i===slides.length-1)parent.postMessage({type:'edge',deck:window.name,dir:1},'*');
+    if(b.id==='prevBtn'&&i===0)parent.postMessage({type:'edge',deck:window.name,dir:-1},'*');
+  },true);
+  var dw=document.getElementById('dots');
+  if(dw){for(var k=0;k<13;k++){(function(k){var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','BlueScorpion slide '+(k+1));d.title='BlueScorpion AI — slide '+(k+1);
+    d.addEventListener('click',function(){parent.postMessage({type:'goto',n:k},'*');});dw.appendChild(d);})(k);}}
+  setTimeout(report,500);
+})();
+</script>
+</body>
+</html>

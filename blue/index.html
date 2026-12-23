@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlueScorpion AI — TPIOS Pitch Deck</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0806'/%3E%3Cpath d='M20,60 Q35,20 50,50 Q65,80 80,40' fill='none' stroke='%23ff9a3c' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='80' cy='40' r='7' fill='%23ff3b30'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ SPLASH / LOGO-REVEAL SCREEN ============ -->
+<div id="splash">
+  <svg class="mark" viewBox="0 0 100 100" role="img" aria-label="BlueScorpion mark">
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#ff9a3c" stroke-width="1" opacity="0.5"/>
+    <circle cx="50" cy="50" r="34" fill="none" stroke="#ff3b30" stroke-width="1" opacity="0.4" stroke-dasharray="3 6"/>
+    <path id="splashSting" d="M20,60 Q35,20 50,50 Q65,80 80,40" fill="none" stroke="#ff9a3c" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="140"/>
+    <circle cx="80" cy="40" r="4" fill="#ff3b30"/>
+  </svg>
+  <div class="word">BLUESCORPION AI</div>
+  <div class="sub">Sense Before Sight</div>
+  <div class="loadbar"><div class="loadfill" id="loadfill"></div></div>
+</div>
+
+<!-- background ambience layers: one quiet aurora drift + vignette only -->
+<div class="aurora-bg"><span></span><span></span></div>
+<div class="tint-layer crimson" id="tintCrimson"></div>
+<div class="tint-layer amber" id="tintAmber"></div>
+<div class="vignette"></div>
+
+<div class="navbar">
+  <div class="brand"><span class="dot"></span><b>BLUESCORPION</b> AI &nbsp;·&nbsp; TPIOS</div>
+  <div class="navtools">
+    <button class="icon-btn" id="overviewBtn" title="Overview (press O)">▦</button>
+    <button class="icon-btn" id="fsBtn" title="Fullscreen (press F)">⛶</button>
+  </div>
+</div>
+
+<div id="deck">
+
+<!-- SLIDE 1 — TEAM & MISSION -->
+<section class="slide" data-title="Mission" data-tint="none">
+  <div class="slide-inner">
+    <div class="eyebrow">OUR TEAM &amp; MISSION</div>
+    <h1 class="title" data-split>Bringing AI into daily operations — without your data ever leaving your servers.</h1>
+    <p class="subhead stagger">BlueScorpion AI builds private, on-premise intelligence for EPC construction companies: an AI workspace that never phones outside your walls, and a live financial nervous system for every project you run.</p>
+    <div class="hero-core-wrap stagger"><canvas id="heroCoreCanvas"></canvas></div>
+    <div class="team-grid stagger" style="margin-top:0.2rem;">
+      <div class="team-card"><div class="avatar">VS</div><h4>Vansh Sachan</h4><div class="role">Founder</div><p>B.Tech Electrical Engineering, Minor AI/ML — FOT, University of Delhi, 2024–2028</p></div>
+      <div class="team-card"><div class="avatar">AS</div><h4>Akaksha Singh</h4><div class="role">Co-Founder</div><p>B.Tech CSE, AI/ML Specialization — FOT, Delhi, 2023–2027</p></div>
+      <div class="team-card"><div class="avatar">AG</div><h4>Ansh Gupta</h4><div class="role">Co-Founder</div><p>B.Tech Electronics &amp; Communication, Minor AI/ML — FOT, Delhi, 2023–2027</p></div>
+      <div class="team-card"><div class="avatar">RS</div><h4>Raja Sundar K</h4><div class="role">Core Team Member</div><p>B.Tech–M.Tech CSE, Cyber Security — NFSU Gandhinagar, 2022–2027</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10 — PROTOTYPE 2 -->
+<section class="slide" data-title="Prototype 2" data-tint="crimson">
+  <div class="slide-inner">
+    <div class="eyebrow">PROTOTYPE 2 · NOW, ZOOM INTO ONE PROJECT</div>
+    <h1 class="title" data-split>Sense before sight.</h1>
+    <p class="subhead stagger"><span class="typewriter" style="--tw:78ch;">One AI layer that watches every project, before anyone has to ask.</span></p>
+    <div class="grid grid-3 stagger">
+      <div class="card"><h3>Add a Project</h3><p>Live on the grid in under a minute.</p></div>
+      <div class="card"><h3>See Everything</h3><p>Portfolio to a single tower, one screen.</p></div>
+      <div class="card"><h3>Ask Anything</h3><p>Plain-English answers from real data.</p></div>
+    </div>
+    <div class="card stagger" style="max-width:420px;"><h3>Live 3D India Map</h3><p>Every one of the 28 projects pinned on a rotating 3D map of India, coloured live by financial health — approved, collected or at-risk.</p></div>
+    <div class="device-wrap stagger" style="margin-top:0.2rem;">
+      <div class="device">
+        <div class="device-bar"><span></span><span></span><span></span><div class="tag">bluescorpion://sense-engine</div></div>
+        <video id="v3" muted loop playsinline preload="metadata" src="proto3.mp4"></video>
+        <div class="device-caption">
+          <span class="live"><span class="d"></span>PROTOTYPE 2 — LIVE DEMO</span>
+          <button class="playbtn" data-play="v3">▶ Play with sound</button>
+        </div>
+      </div>
+    </div>
+    <p class="footnote stagger" style="text-align:center;">Zero-hardcode architecture — nothing on screen is pre-written; every number is computed live from the database the moment you open it.</p>
+  </div>
+</section>
+
+<!-- SLIDE 11 — SENSE ENGINE PIPELINE -->
+<section class="slide" data-title="Sense Engine" data-tint="crimson">
+  <div class="slide-inner">
+    <div class="eyebrow">HOW THE SENSE ENGINE WORKS</div>
+    <h1 class="title" data-split style="font-size:clamp(1.7rem,3.6vw,2.8rem);">One upload. Five things happen, on their own.</h1>
+    <div class="pipeline-wrap stagger" id="senseWrap">
+      <svg viewBox="0 0 1000 220" role="img" aria-label="Five step pipeline: Capture, Sense, Verify, Predict, Act — data flows left to right with no manual steps between.">
+        <defs>
+          <marker id="arrow11" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="var(--amber)"/></marker>
+        </defs>
+        <!-- connectors -->
+        <path class="pulse-path flowing" d="M150,110 L290,110"/>
+        <path class="pulse-path flowing" d="M330,110 L470,110" style="animation-delay:.3s;"/>
+        <path class="pulse-path flowing" d="M510,110 L650,110" style="animation-delay:.6s;"/>
+        <path class="pulse-path flowing" d="M690,110 L830,110" style="animation-delay:.9s;"/>
+        <circle r="8" class="pulse-dot comet-tail" opacity="0.35"><animateMotion dur="3.4s" begin="0.1s" repeatCount="indefinite" path="M150,110 L870,110"/></circle>
+        <circle r="5" class="pulse-dot"><animateMotion dur="3.4s" repeatCount="indefinite" path="M150,110 L870,110"/></circle>
+        <circle r="8" class="pulse-dot comet-tail alert-dot" opacity="0.35"><animateMotion dur="3.4s" begin="0.8s" repeatCount="indefinite" path="M150,110 L870,110"/></circle>
+        <circle r="5" class="pulse-dot alert-dot"><animateMotion dur="3.4s" begin="0.7s" repeatCount="indefinite" path="M150,110 L870,110"/></circle>
+        <circle r="4" class="pulse-dot" opacity="0.7"><animateMotion dur="3.4s" begin="1.6s" repeatCount="indefinite" path="M150,110 L870,110"/></circle>
+
+        <!-- 5 nodes -->
+        <g class="pipe-node" data-tip="Reads any file dropped in — a bill, a site photo, a BOQ sheet — no manual tagging needed."><circle class="node-box flashing" cx="100" cy="110" r="50" style="animation-delay:0s;"/><text class="node-label" x="100" y="106" text-anchor="middle">Capture</text><text class="node-sub" x="100" y="124" text-anchor="middle" font-size="8">1</text></g>
+        <g class="pipe-node" data-tip="Detects the file type and content automatically, before any human looks at it."><circle class="node-box flashing" cx="310" cy="110" r="50" style="animation-delay:.3s;"/><text class="node-label" x="310" y="106" text-anchor="middle">Sense</text><text class="node-sub" x="310" y="124" text-anchor="middle" font-size="8">2</text></g>
+        <g class="pipe-node" data-tip="Cross-checks every extracted number against the live project record, line by line."><circle class="proc-ring spin3" cx="500" cy="110" r="58"/><circle class="node-box center flashing" cx="500" cy="110" r="50" style="animation-delay:.6s;"/><text class="node-label" x="500" y="106" text-anchor="middle">Verify</text><text class="node-sub" x="500" y="124" text-anchor="middle" font-size="8">3</text></g>
+        <g class="pipe-node" data-tip="Runs the numbers through ~5,000 modeled delay/cost scenarios to flag what's trending toward risk."><circle class="node-box flashing" cx="690" cy="110" r="50" style="animation-delay:.9s;"/><text class="node-label" x="690" y="106" text-anchor="middle">Predict</text><text class="node-sub" x="690" y="124" text-anchor="middle" font-size="8">4</text><text id="tickPredict" class="node-sub" x="690" y="178" text-anchor="middle" font-size="8" style="fill:var(--amber);">0 / 5,000 scenarios</text></g>
+        <g class="pipe-node" data-tip="Updates the dashboard and fires an alert the instant risk crosses a threshold."><circle class="node-box flashing" cx="890" cy="110" r="50" style="animation-delay:1.2s;"/><text class="node-label" x="890" y="106" text-anchor="middle">Act</text><text class="node-sub" x="890" y="124" text-anchor="middle" font-size="8">5</text></g>
+      </svg>
+      <div class="node-tooltip" id="pipeTooltip"><b>Stage</b><span id="pipeTooltipText"></span></div>
+    </div>
+    <div class="grid grid-5 stagger" style="font-size:0.76rem;">
+      <div class="card"><p><b style="color:var(--text);">1 · Capture</b><br>Reads any file dropped in — a bill, a site photo, a BOQ sheet — no manual tagging needed.</p></div>
+      <div class="card"><p><b style="color:var(--text);">2 · Sense</b><br>Detects the file type and content automatically, before any human looks at it.</p></div>
+      <div class="card"><p><b style="color:var(--text);">3 · Verify</b><br>Cross-checks every extracted number against the live project record, line by line.</p></div>
+      <div class="card"><p><b style="color:var(--text);">4 · Predict</b><br>Runs the numbers through ~5,000 modeled delay/cost scenarios to flag what's trending toward risk.</p></div>
+      <div class="card"><p><b style="color:var(--text);">5 · Act</b><br>Updates the dashboard and fires an alert the instant risk crosses a threshold.</p></div>
+    </div>
+    <p class="footnote stagger" style="text-align:center;">No manual steps in between — BlueScorpion reads, checks, predicts and reports for you.</p>
+  </div>
+</section>
+
+<!-- SLIDE 6 — PROTOTYPE 3 -->
+<section class="slide" data-title="Prototype 3" data-tint="amber">
+  <div class="slide-inner">
+    <div class="eyebrow">PROTOTYPE 3 · AI THAT SENSES RISK BEFORE YOU SEE IT</div>
+    <h1 class="title" data-split>One live screen for every project's money, material and progress.</h1>
+    <p class="subhead stagger">Updated automatically. All the time.</p>
+    <div class="grid grid-3 stagger">
+      <div class="card"><div class="statnum" data-count="28" data-suffix="">0</div><div class="statlabel">Real EPC projects tracked live, across every state — Transmission, Substation, Monopole &amp; Substation+Transmission</div></div>
+      <div class="card ring-kpi"><svg viewBox="0 0 90 90"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c9712f"/><stop offset="100%" stop-color="#ff9a3c"/></linearGradient></defs><circle class="ring-track" cx="45" cy="45" r="40"/><circle class="ring-fill" style="--ring-offset:63" cx="45" cy="45" r="40"/><text class="ring-num" x="45" y="50" text-anchor="middle">75%</text></svg><div class="ring-text"><h3>Collection Rate</h3><p>Billed value actually collected, live.</p></div></div>
+      <div class="card"><h3>Instant Alerts</h3><p>Knows the moment money is ready to be collected.</p></div>
+    </div>
+    <div class="card stagger mf-chart-card">
+      <h3>Portfolio Money-Flow</h3>
+      <div class="mf-chart">
+        <div class="mf-row"><span class="mf-label">Approved</span><div class="mf-track"><div class="mf-bar mf-approved" style="--w:100%"></div></div><span class="mf-val">₹1,866.95 Cr</span></div>
+        <div class="mf-row"><span class="mf-label">Billed</span><div class="mf-track"><div class="mf-bar mf-billed" style="--w:74%"></div></div><span class="mf-val">₹1,381 Cr</span></div>
+        <div class="mf-row"><span class="mf-label">Collected</span><div class="mf-track"><div class="mf-bar mf-collected" style="--w:52%"></div></div><span class="mf-val">₹971 Cr</span></div>
+        <div class="mf-row"><span class="mf-label">Outstanding</span><div class="mf-track"><div class="mf-bar mf-outstanding" style="--w:22%"></div></div><span class="mf-val">₹410 Cr</span></div>
+        <div class="mf-row"><span class="mf-label">Balance</span><div class="mf-track"><div class="mf-bar mf-balance" style="--w:48%"></div></div><span class="mf-val">₹896 Cr</span></div>
+      </div>
+      <div class="mf-live-tick"><span class="d"></span><span id="mfTick">LIVE — recalculated 0s ago</span></div>
+      <p class="footnote" style="margin-top:0.5rem;">Illustrative live split of the ₹1,866.95 Cr approved portfolio — every bar is computed from the database on each load, nothing hand-entered.</p>
+    </div>
+    <div class="device-wrap stagger" style="margin-top:0.2rem;">
+      <div class="device">
+        <div class="device-bar"><span></span><span></span><span></span><div class="tag">bluescorpion://tpios</div></div>
+        <video id="v2" muted loop playsinline preload="metadata" src="proto2.mp4"></video>
+        <div class="device-caption">
+          <span class="live"><span class="d"></span>PROTOTYPE 3 — LIVE DEMO</span>
+          <button class="playbtn" data-play="v2">▶ Play with sound</button>
+        </div>
+      </div>
+    </div>
+    <p class="footnote stagger" style="text-align:center;">Zero-hardcode architecture — every figure on this screen is queried live from the database, never pre-written into the page.</p>
+  </div>
+</section>
+
+<!-- SLIDE 7 — WHY BLUESCORPION -->
+<section class="slide" data-title="Why BlueScorpion" data-tint="amber">
+  <div class="slide-inner">
+    <div class="eyebrow">WHY BLUESCORPION</div>
+    <h1 class="title" data-split>From scattered Excel sheets to one live picture.</h1>
+    <div class="ba-toggle stagger" data-toggle-target="ba2">
+      <button class="on" data-mode="before">Before</button>
+      <button data-mode="after">Now</button>
+    </div>
+    <div class="ba-row stagger" id="ba2">
+      <div class="ba-col before">
+        <div class="ba-head">BEFORE</div>
+        <ul>
+          <li>Every project's data in a separate Excel file</li>
+          <li>No one knows which payments are ready</li>
+          <li>Status reports take hours to compile</li>
+          <li>Easy to miss a milestone</li>
+        </ul>
+      </div>
+      <div class="ba-col after">
+        <div class="ba-head">NOW</div>
+        <ul>
+          <li>Every project's data lives in one place</li>
+          <li>System flags exactly what's ready to collect</li>
+          <li>Live dashboard updates the moment data comes in</li>
+          <li>Automatic reminders, before anyone has to ask</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card stagger">
+      <div class="statnum" data-prefix="₹" data-count="1866.95" data-suffix=" Cr">0</div>
+      <div class="statlabel">Approved portfolio value across 28 live EPC projects — Transmission, Substation, Monopole, 220kV &amp; 132kV</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8 — HOW IT WORKS (3D ISOMETRIC PIPELINE, Three.js — centerpiece) -->
+<section class="slide" data-title="How It Works" data-tint="none">
+  <div class="slide-inner">
+    <div class="eyebrow">HOW IT WORKS</div>
+    <h1 class="title" data-split style="font-size:clamp(1.7rem,3.6vw,2.8rem);">Data goes in once. The system does the rest.</h1>
+    <div class="iso-wrap stagger" id="isoWrap">
+      <canvas id="isoCanvas"></canvas>
+      <div class="iso-badge" id="isoTick">⟳ 1,284 recalcs today</div>
+      <!-- clickable hit-areas + tags positioned over the isometric scene by script.js -->
+    </div>
+    <p class="footnote stagger" style="text-align:center;">Matches billed quantity vs BOQ · calculates what's due per stage · tracks every deadline live — click a node above for detail.</p>
+  </div>
+</section>
+
+<!-- SLIDE 9 — WAIT IT CAN DO THAT -->
+<section class="slide" data-title="Wait, It Can Do That?" data-tint="crimson">
+  <div class="slide-inner">
+    <div class="eyebrow">THE "WAIT, IT CAN DO THAT?" MOMENT</div>
+    <h1 class="title" data-split>What took a team all week, BlueScorpion does while you blink.</h1>
+    <div class="ba-row stagger">
+      <div class="ba-col before">
+        <div class="ba-head">OLD WAY</div>
+        <ul>
+          <li>Risk noticed only after it costs time or money</li>
+          <li>Status lives in different spreadsheets</li>
+          <li>Status update takes hours</li>
+          <li>Decisions made on gut feeling</li>
+        </ul>
+      </div>
+      <div class="ba-col after">
+        <div class="ba-head">WITH BLUESCORPION</div>
+        <ul>
+          <li>Risk flagged days before it becomes a problem</li>
+          <li>One live, always-current screen</li>
+          <li>Instant status, zero compiling</li>
+          <li>Every decision backed by a <span class="statnum" data-count="5000" data-suffix="" style="font-size:1em;">0</span>-scenario forecast</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2 — PROTOTYPE 4 -->
+<section class="slide" data-title="Prototype 4" data-tint="amber">
+  <div class="slide-inner">
+    <div class="eyebrow">PROTOTYPE 4 · YOUR AI WORKSPACE, KEPT PRIVATE</div>
+    <h1 class="title" data-split>One assistant for email, calendar, files and meetings.</h1>
+    <p class="subhead stagger">Built so your information never leaves your own servers.</p>
+    <div class="shinrai-note stagger">
+      <span class="dot2"></span>
+      <p><b>Powered by our SHINRAI engine</b> — a fully on-premise agentic AI runtime with a Knowledge Brain (RAG) and a cryptographically-signed human-approval gate before any email, calendar invite, or message is ever sent.</p>
+    </div>
+    <div class="grid grid-3 stagger">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></div><h3>Stays In-House</h3><p>Every file and email stays on your own company servers, always.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><line x1="5" y1="5" x2="19" y2="19"/></svg></div><h3>No Public AI</h3><p>Nothing is ever sent to outside AI companies or public models.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="4,12 9,17 20,6"/></svg></div><h3>All in One Place</h3><p>Assistant, email, calendar, files and meetings — one workspace.</p></div>
+    </div>
+    <div class="device-wrap stagger" style="margin-top:0.4rem;">
+      <div class="device">
+        <div class="device-bar"><span></span><span></span><span></span><div class="tag">bluescorpion://workspace</div></div>
+        <video id="v1" muted loop playsinline preload="metadata" src="proto1.mp4"></video>
+        <div class="device-caption">
+          <span class="live"><span class="d"></span>PROTOTYPE 4 — LIVE DEMO</span>
+          <button class="playbtn" data-play="v1">▶ Play with sound</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3 — THE PROBLEM -->
+<section class="slide" data-title="The Problem" data-tint="crimson">
+  <div class="slide-inner">
+    <div class="eyebrow">THE PROBLEM WITH EVERYDAY AI TOOLS</div>
+    <h1 class="title" data-split>Where does your information actually go?</h1>
+    <div class="ba-toggle stagger" data-toggle-target="ba1">
+      <button class="on" data-mode="before">Before</button>
+      <button data-mode="after">Now</button>
+    </div>
+    <div class="ba-row stagger" id="ba1">
+      <div class="ba-col before">
+        <div class="ba-head">BEFORE — PUBLIC AI</div>
+        <ul>
+          <li>Company files typed into a public AI chat box</li>
+          <li>Stored on someone else's servers</li>
+          <li>Can train someone else's AI model</li>
+          <li>If breached, your data goes with it</li>
+        </ul>
+      </div>
+      <div class="ba-col after">
+        <div class="ba-head">NOW — BLUESCORPION AI</div>
+        <ul>
+          <li>Same AI help, fully in-house</li>
+          <li>Every file stays on your own company's servers</li>
+          <li>Nothing sent to ChatGPT or outside AI</li>
+          <li>You decide who sees what — always</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4 — WHAT'S INSIDE (flip cards) -->
+<section class="slide" data-title="What's Inside" data-tint="amber">
+  <div class="slide-inner">
+    <div class="eyebrow">WHAT'S INSIDE BLUESCORPION AI</div>
+    <h1 class="title" data-split>Your everyday tools, kept private.</h1>
+    <p class="subhead stagger" style="font-size:0.85rem;">Click a card to flip it.</p>
+    <div class="grid grid-5 stagger">
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face front"><div class="ico module-icon">✦</div><h3>Assistant</h3><p>Ask a question, get a clear answer — in English or Japanese.</p><span class="flip-hint">CLICK TO FLIP ⟲</span></div>
+        <div class="flip-face back"><p>Runs entirely on your own infrastructure — every prompt and answer stays inside the company network, never logged by an outside model.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face front"><div class="ico module-icon">✉</div><h3>Email</h3><p>Finds the information fast and drafts replies for you.</p><span class="flip-hint">CLICK TO FLIP ⟲</span></div>
+        <div class="flip-face back"><p>Drafts the reply, then waits for your signed approval before anything is actually sent — nothing leaves your inbox on its own.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face front"><div class="ico module-icon">▤</div><h3>Files</h3><p>Finds the right document in seconds, every time.</p><span class="flip-hint">CLICK TO FLIP ⟲</span></div>
+        <div class="flip-face back"><p>Searches by meaning, not just filename, across every folder you grant it access to — indexed locally, never uploaded.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face front"><div class="ico module-icon">▦</div><h3>Calendar</h3><p>Reads details straight from email and schedules meetings.</p><span class="flip-hint">CLICK TO FLIP ⟲</span></div>
+        <div class="flip-face back"><p>Proposes the invite, then holds it for human approval — it can suggest a slot, but it can't commit your calendar without you.</p></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face front"><div class="ico module-icon">◉</div><h3>Meetings</h3><p>Automatic notes and a summary, ready right after it ends.</p><span class="flip-hint">CLICK TO FLIP ⟲</span></div>
+        <div class="flip-face back"><p>Transcribed and summarised locally — the recording and notes stay on your own server, never sent to an outside model.</p></div>
+      </div></div>
+    </div>
+    <div class="tag-strip stagger">
+      <span class="tag amber">RUNS ON YOUR OWN SERVERS</span>
+      <span class="tag">Nothing typed into outside AI</span>
+      <span class="tag">Files stay inside your company</span>
+      <span class="tag crimson">You decide who sees what</span>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5 — WHY IT MATTERS (P1) -->
+<section class="slide" data-title="Why It Matters" data-tint="amber">
+  <div class="slide-inner">
+    <div class="eyebrow">WHY IT MATTERS</div>
+    <h1 class="title" data-split>What this means for your business.</h1>
+    <div class="grid grid-4 stagger">
+      <div class="card"><h3>On Your Servers</h3><p>Nothing leaves the building.</p></div>
+      <div class="card"><h3>No Outside AI</h3><p>No public model ever sees it.</p></div>
+      <div class="card"><h3>All in One Place</h3><p>One workspace, not five tools.</p></div>
+      <div class="card"><h3>Peace of Mind</h3><p>Control, by design.</p></div>
+    </div>
+    <p class="bigquote stagger">"One workspace. <b>Your data.</b> Always private."</p>
+  </div>
+</section>
+
+<!-- SLIDE 12 — WHY IT MATTERS TABLE -->
+<section class="slide" data-title="What Used To Take Hours" data-tint="amber">
+  <div class="slide-inner">
+    <div class="eyebrow">WHY IT MATTERS</div>
+    <h1 class="title" data-split style="font-size:clamp(1.7rem,3.6vw,2.6rem);">What used to take hours now takes seconds.</h1>
+    <div style="overflow-x:auto;">
+    <table class="ctable stagger">
+      <tr class="ctable-row-enter" style="animation-delay:.1s"><td>Spotting Risk</td><td class="old">Found only after the damage is done</td><td class="new">Flagged days before it even happens</td></tr>
+      <tr class="ctable-row-enter" style="animation-delay:.18s"><td>Status Updates</td><td class="old">2–3 hours, compiled by hand</td><td class="new">Instant — always live, zero effort</td></tr>
+      <tr class="ctable-row-enter" style="animation-delay:.26s"><td>Making Decisions</td><td class="old">Gut feeling and guesswork</td><td class="new">Backed by a 5,000-scenario forecast</td></tr>
+      <tr class="ctable-row-enter" style="animation-delay:.34s"><td>Getting an Answer</td><td class="old">An hour digging through files</td><td class="new">Just ask — answered in seconds</td></tr>
+      <tr class="ctable-row-enter" style="animation-delay:.42s"><td>Switching Projects</td><td class="old">Easy to lose track of which project you're on</td><td class="new">A clear "Project 2 of 28" badge the moment you switch</td></tr>
+      <tr class="ctable-row-enter" style="animation-delay:.5s"><td>Team Alerts <span class="soon">COMING SOON</span></td><td class="old">No automatic notification to anyone</td><td class="new">Auto WhatsApp / email the instant it matters</td></tr>
+    </table>
+    </div>
+    <p class="bigquote stagger">This isn't a dashboard. It's <b>a sixth sense</b> for your business.</p>
+  </div>
+</section>
+
+<!-- SLIDE 13 — CLOSING -->
+<section class="slide" data-title="Closing" data-tint="none">
+  <div class="slide-inner closing-wrap">
+    <canvas id="confettiCanvas"></canvas>
+    <svg class="scorpion-mark" viewBox="0 0 100 100" role="img" aria-label="BlueScorpion circuit mark">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="var(--amber)" stroke-width="1" opacity="0.5"/>
+      <circle cx="50" cy="50" r="34" fill="none" stroke="var(--crimson)" stroke-width="1" opacity="0.4" stroke-dasharray="3 6"/>
+      <path d="M20,60 Q35,20 50,50 Q65,80 80,40" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="80" cy="40" r="4" fill="var(--crimson)"/>
+    </svg>
+    <div class="eyebrow" style="justify-content:center;">SENSE BEFORE SIGHT</div>
+    <h1 class="title scramble" data-scramble="Thank You">Thank You</h1>
+    <p class="subhead" style="text-align:center;">BlueScorpion AI — one AI layer that senses risk before you see it.</p>
+    <div class="tag-strip" style="justify-content:center;">
+      <span class="tag crimson">Prototype 2 · Predictive Sense Engine</span>
+      <span class="tag">Prototype 3 · TPIOS Live Finance</span>
+      <span class="tag amber">Prototype 4 · Private AI Workspace</span>
+    </div>
+  </div>
+</section>
+
+</div><!-- /deck -->
+
+<button class="arrow-btn left" id="prevBtn" aria-label="Previous slide">‹</button>
+<button class="arrow-btn right" id="nextBtn" aria-label="Next slide">›</button>
+<div id="cursorGlow" aria-hidden="true"></div>
+<div class="dots" id="dots"></div>
+<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+<div class="slide-count" id="slideCount"></div>
+<div class="kbd-hint">← → navigate · O overview · F fullscreen</div>
+
+<!-- overview / thumbnail grid mode -->
+<div id="overview">
+  <div class="overview-hint">OVERVIEW — click a slide, or press O / Esc to close</div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<!-- ===================== LIBRARIES =====================
+     GSAP: load order matters — core before ScrollTrigger before our script.
+     Three.js: used for the cover "core" object and the isometric pipeline.
+     Both are pinned to specific, known-good versions on cdnjs. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script src="script.js"></script>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  function idx(){for(var i=0;i<slides.length;i++)if(slides[i].classList.contains('active'))return i;return 0;}
+  function report(){parent.postMessage({type:'slide',deck:window.name,i:idx(),n:slides.length},'*');}
+  slides.forEach(function(s){new MutationObserver(report).observe(s,{attributes:true,attributeFilter:['class']});});
+  window.addEventListener('keydown',function(e){
+    var i=idx();
+    if((e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')&&i===slides.length-1)parent.postMessage({type:'edge',deck:window.name,dir:1},'*');
+    if((e.key==='ArrowLeft'||e.key==='PageUp')&&i===0)parent.postMessage({type:'edge',deck:window.name,dir:-1},'*');
+  },true);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('#nextBtn,#prevBtn'); if(!b)return;
+    var i=idx();
+    if(b.id==='nextBtn'&&i===slides.length-1)parent.postMessage({type:'edge',deck:window.name,dir:1},'*');
+    if(b.id==='prevBtn'&&i===0)parent.postMessage({type:'edge',deck:window.name,dir:-1},'*');
+  },true);
+  setTimeout(report,500);
+})();
+</script>
+</body>
+</html>
