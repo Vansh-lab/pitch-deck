@@ -9,6 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+@media (max-width:760px){
+  .xdot{display:none !important;}
+  #navChrome{bottom:34px !important;max-width:calc(100vw - 16px);gap:6px;padding-left:8px;padding-right:8px;}
+  #dots{gap:5px;min-width:0;flex:1 1 auto;justify-content:center;overflow:hidden;}
+  #dots .dot{width:6px;height:6px;flex:0 0 auto;}
+  #dots .dot.active{width:16px;}
+  #footerBar{font-size:10px;gap:10px;}
+  #slideCounter{white-space:nowrap;}
+}
+</style>
 </head>
 <body>
 
@@ -424,7 +435,7 @@
     if(b.id==='prevBtn'&&i===0)parent.postMessage({type:'edge',deck:window.name,dir:-1},'*');
   },true);
   var dw=document.getElementById('dots');
-  if(dw){for(var k=0;k<13;k++){(function(k){var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','BlueScorpion slide '+(k+1));d.title='BlueScorpion AI — slide '+(k+1);
+  if(dw){for(var k=0;k<13;k++){(function(k){var d=document.createElement('button');d.className='dot xdot';d.setAttribute('aria-label','BlueScorpion slide '+(k+1));d.title='BlueScorpion AI — slide '+(k+1);
     d.addEventListener('click',function(){parent.postMessage({type:'goto',n:k},'*');});dw.appendChild(d);})(k);}}
   setTimeout(report,500);
 })();

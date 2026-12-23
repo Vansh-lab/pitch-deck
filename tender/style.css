@@ -444,3 +444,11 @@ body[data-tint="neutral"]{--tint-accent:var(--emerald);}
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001s !important; transition-duration:.001s !important;}
 }
+
+/* mobile: keep the nav bar inside the screen */
+@media (max-width:700px){
+  .xdot{display:none !important;}
+  .dots{gap:5px;}
+  .dot{width:6px;height:6px;}
+  .dot.active{width:16px;}
+}

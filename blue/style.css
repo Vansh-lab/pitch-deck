@@ -624,3 +624,13 @@ h1.title .word{display:inline-block;opacity:0;transform:translateY(18px);}
   .slide-inner:has(.device-wrap):has(.mf-chart) > .device-wrap{align-self:start;position:sticky;top:0;}
   .slide-inner:has(.device-wrap):has(.mf-chart){align-content:start;}
 }
+
+/* mobile polish */
+@media (max-width:700px){
+  .kbd-hint{display:none;}
+  .slide{padding:4rem 1.1rem 3.2rem 1.1rem;}
+  .dots{right:0.5rem;}
+  .arrow-btn{width:38px;height:38px;}
+  .arrow-btn.left{left:0.4rem;}
+  .arrow-btn.right{right:1.4rem;}
+}
