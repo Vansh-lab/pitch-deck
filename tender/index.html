@@ -12,12 +12,28 @@
 <style>
 @media (max-width:760px){
   .xdot{display:none !important;}
-  #navChrome{bottom:34px !important;max-width:calc(100vw - 16px);gap:6px;padding-left:8px;padding-right:8px;}
+  .slide{align-items:flex-start !important;overflow-y:auto;overflow-x:hidden;padding:64px 5vw 150px !important;-webkit-overflow-scrolling:touch;}
+  .slide-inner{margin-top:auto;margin-bottom:auto;min-width:0;max-width:100%;}
+  .slide-inner *{min-width:0;}
+  #navChrome{bottom:34px !important;max-width:calc(100vw - 16px);gap:6px;padding-left:8px;padding-right:8px;background:#0c100e !important;}
   #dots{gap:5px;min-width:0;flex:1 1 auto;justify-content:center;overflow:hidden;}
   #dots .dot{width:6px;height:6px;flex:0 0 auto;}
   #dots .dot.active{width:16px;}
-  #footerBar{font-size:10px;gap:10px;}
+  #footerBar{bottom:0 !important;padding:6px 16px !important;background:#0a0d0c;font-size:10px !important;gap:10px;height:28px;}
+  #footerBar .footer-word{display:none;}
   #slideCounter{white-space:nowrap;}
+  .progress-track{width:120px;}
+  .pipeline-stage-wrap{height:auto !important;min-height:0 !important;}
+  .flow-view:not(.active){display:none !important;}
+  #flowFlat{position:relative !important;inset:auto !important;display:flex;flex-direction:column;gap:16px;padding-bottom:6px;}
+  #flowFlat #mainPipelineSvg{display:none;}
+  #flowFlat .pnode{position:static !important;transform:none !important;width:100% !important;display:flex;flex-direction:column;align-items:center;padding:12px;border:1px solid var(--stroke-1);border-radius:14px;background:rgba(255,255,255,.02);}
+  #flowIso{position:relative !important;inset:auto !important;height:380px;}
+  .pnode-progress{display:none !important;}
+  .hood-nodes{flex-wrap:wrap;justify-content:center;gap:14px 16px;}
+  .hood-svg{display:none;}
+  .hnode{font-size:11px !important;}
+  .ctable,.table-wrap{display:block;overflow-x:auto;}
 }
 </style>
 </head>
@@ -437,6 +453,17 @@
   var dw=document.getElementById('dots');
   if(dw){for(var k=0;k<13;k++){(function(k){var d=document.createElement('button');d.className='dot xdot';d.setAttribute('aria-label','BlueScorpion slide '+(k+1));d.title='BlueScorpion AI — slide '+(k+1);
     d.addEventListener('click',function(){parent.postMessage({type:'goto',n:k},'*');});dw.appendChild(d);})(k);}}
+  function fit(){
+    var el=document.querySelector('.pipeline-stage-wrap'); if(!el)return;
+    var w=window.innerWidth;
+    if(false){
+      var base=720,avail=w*0.9,sc=Math.min(1,avail/base),h=470;
+      el.style.width=base+'px';el.style.height=h+'px';el.style.flex='none';
+      el.style.transformOrigin='top left';el.style.transform='scale('+sc+')';
+      el.style.marginBottom=(-(1-sc)*h)+'px';el.style.marginRight=(-(base-avail))+'px';
+    }else{['width','height','flex','transformOrigin','transform','marginBottom','marginRight'].forEach(function(k){el.style[k]='';});}
+  }
+  fit();window.addEventListener('resize',fit);
   setTimeout(report,500);
 })();
 </script>

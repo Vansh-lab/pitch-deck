@@ -25,6 +25,14 @@
   .mf-row{grid-template-columns:70px 1fr 78px;}
   .device{width:100% !important;}
   .ctable{display:block;overflow-x:auto;}
+  .slide{overflow-y:auto;overflow-x:hidden;align-items:flex-start !important;padding-bottom:5.2rem !important;-webkit-overflow-scrolling:touch;}
+  .slide-inner{height:auto !important;max-height:none !important;overflow:visible !important;margin-top:auto;margin-bottom:auto;}
+  body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:4.4rem;background:linear-gradient(rgba(10,8,6,0),#0a0806 45%);z-index:49;pointer-events:none;}
+  body::before{content:'';position:fixed;left:0;right:0;top:0;height:3.6rem;background:linear-gradient(#0a0806 55%,rgba(10,8,6,0));z-index:49;pointer-events:none;}
+  .iso-wrap{height:300px;}
+  .iso-tag{display:none !important;}
+  .ctable td{padding:.7rem .6rem;font-size:.8rem;}
+  .ctable tr td:first-child{width:auto;}
 }
 </style>
 </head>
