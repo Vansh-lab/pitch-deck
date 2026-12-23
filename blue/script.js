@@ -693,8 +693,8 @@ function initDeck(){
       else if(i < idx) s.classList.add('prev');
     });
     dotEls.forEach(function(d, i){ d.classList.toggle('active', i === idx); });
-    progressFill.style.width = ((idx + 1) / total * 100) + '%';
-    slideCount.textContent = (String(idx + 1).padStart(2, '0')) + ' / ' + String(total).padStart(2, '0') + '  —  ' + slides[idx].getAttribute('data-title');
+    progressFill.style.width = ((idx + 12) / 24 * 100) + '%';  // combined deck: continues after 11 Tender EPC slides
+    slideCount.textContent = (String(idx + 12).padStart(2, '0')) + ' / 24  —  ' + slides[idx].getAttribute('data-title');
     prevBtn.disabled = idx === 0;
     nextBtn.disabled = idx === total - 1;
     pauseAllVideos();

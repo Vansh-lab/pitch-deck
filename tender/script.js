@@ -170,8 +170,8 @@ function goTo(index, instant){
 
   document.body.setAttribute('data-tint', nextSlide.dataset.tint || 'neutral');
   dots.forEach((d, i) => d.classList.toggle('active', i === index));
-  slideCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${slides.length}`;
-  progressFill.style.width = `${((index + 1) / slides.length) * 100}%`;
+  slideCounter.textContent = `${String(index + 1).padStart(2, '0')} / 24`;  // combined deck: 11 Tender EPC + 13 BlueScorpion
+  progressFill.style.width = `${((index + 1) / 24) * 100}%`;
 
   runWordSplit(nextSlide);
   const handler = slideEnterHandlers[nextSlide.id];
